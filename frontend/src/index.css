@@ -1,0 +1,302 @@
+/* ZiFiti – Ship dashboard */
+:root {
+  --zf-bg: #f0f2f5;
+  --zf-surface: #ffffff;
+  --zf-surface-elevated: #ffffff;
+  --zf-border: #e4e7ec;
+  --zf-border-focus: #0d9488;
+  --zf-text: #1a1d21;
+  --zf-text-muted: #6b7280;
+  --zf-accent: #0d9488;
+  --zf-accent-hover: #0f766e;
+  --zf-accent-light: #ccfbf1;
+  --zf-error: #dc2626;
+  --zf-error-bg: #fef2f2;
+  --zf-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --zf-shadow-lg: 0 10px 40px -10px rgba(0, 0, 0, 0.12);
+  --zf-radius: 12px;
+  --zf-radius-sm: 8px;
+  --zf-nav-height: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--zf-text);
+  background: var(--zf-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--zf-accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--zf-accent-hover);
+}
+
+/* Layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* Cards */
+.card {
+  background: var(--zf-surface);
+  border: 1px solid var(--zf-border);
+  border-radius: var(--zf-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--zf-shadow);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--zf-shadow-lg);
+  border-color: rgba(13, 148, 136, 0.2);
+}
+.card-title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--zf-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  color: var(--zf-text);
+  font-size: 0.9rem;
+}
+.form-group label span[aria-hidden="true"] {
+  color: var(--zf-error);
+}
+.form-group input {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--zf-border);
+  border-radius: var(--zf-radius-sm);
+  background: var(--zf-surface);
+  color: var(--zf-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.form-group input::placeholder {
+  color: var(--zf-text-muted);
+}
+.form-group input:hover {
+  border-color: #c5c9d0;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--zf-border-focus);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid var(--zf-border);
+  border-radius: var(--zf-radius-sm);
+  background: var(--zf-surface);
+  color: var(--zf-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--zf-accent);
+  color: #fff;
+  border-color: var(--zf-accent);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--zf-accent-hover);
+  border-color: var(--zf-accent-hover);
+  color: #fff;
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--zf-text-muted);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--zf-accent-light);
+  color: var(--zf-accent);
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--zf-nav-height);
+  padding: 0 1.5rem;
+  background: var(--zf-surface);
+  border-bottom: 1px solid var(--zf-border);
+  box-shadow: var(--zf-shadow);
+}
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--zf-text);
+  letter-spacing: -0.02em;
+}
+.nav-brand span {
+  color: var(--zf-accent);
+}
+.nav-spacer {
+  flex: 1;
+}
+.nav-user {
+  font-size: 0.9rem;
+  color: var(--zf-text-muted);
+  font-weight: 500;
+}
+
+/* Alerts */
+.alert-error {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--zf-error-bg);
+  color: var(--zf-error);
+  border-radius: var(--zf-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Login page */
+.login-wrap {
+  min-height: calc(100vh - 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--zf-surface);
+  border: 1px solid var(--zf-border);
+  border-radius: var(--zf-radius);
+  padding: 2rem;
+  box-shadow: var(--zf-shadow-lg);
+}
+.login-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--zf-text);
+  letter-spacing: -0.02em;
+}
+.login-subtitle {
+  margin: 0 0 1.75rem;
+  font-size: 0.95rem;
+  color: var(--zf-text-muted);
+}
+
+/* Dashboard */
+.page-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--zf-text);
+  letter-spacing: -0.02em;
+}
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.link-list li {
+  margin-bottom: 0.5rem;
+}
+.link-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--zf-radius-sm);
+  color: var(--zf-text);
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.link-list a:hover {
+  background: var(--zf-accent-light);
+  color: var(--zf-accent);
+}
+.link-list a::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zf-accent);
+  opacity: 0.7;
+}
+.dropoff-banner {
+  background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+  border: 1px solid #fecaca;
+  border-radius: var(--zf-radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.dropoff-banner strong {
+  color: #b91c1c;
+  font-size: 1.05rem;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--zf-text-muted);
+  font-weight: 500;
+}
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zf-accent);
+  animation: loading-bounce 0.6s ease-in-out infinite alternate;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes loading-bounce {
+  to { transform: translateY(-4px); opacity: 0.5; }
+}
